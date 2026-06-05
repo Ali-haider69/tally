@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fcfbf8;
+  --surface: #ffffff;
+  --ink: #16241d;
+  --ink-soft: #586b62;
+  --line: #e4e0d4;
+  --brand: #0f6e56;
+  --brand-soft: #e1f5ee;
+  --accent: #d85a30;
+  --gold: #ba7517;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-content px-5 sm:px-6;
+  }
+
+  /* Inputs share a 1.5px border + soft rounded look */
+  .field {
+    @apply w-full rounded-md border-[1.5px] border-line bg-surface px-4 py-3 font-mono text-lg text-ink outline-none transition;
+  }
+  .field:focus {
+    @apply border-brand;
+    box-shadow: 0 0 0 3px var(--brand-soft);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 font-sans font-600 text-white transition hover:brightness-110;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border-[1.5px] border-line bg-surface px-3.5 py-1.5 font-sans text-sm font-500 text-ink-soft transition hover:border-brand hover:text-brand;
+  }
+
+  .card {
+    @apply rounded-lg border-[1.5px] border-line bg-surface shadow-soft;
+  }
+
+  /* Accordion chevron rotation for <details> */
+  details[open] > summary .chev {
+    transform: rotate(180deg);
+  }
+}
