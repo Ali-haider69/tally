@@ -7,7 +7,6 @@ import { navTools } from "@/lib/tools";
 
 const NAV = [
   ...navTools().map((t) => ({ href: t.slug, label: t.nav! })),
-  { href: "/#guides", label: "Guides" },
   { href: "/#all-tools", label: "All tools" },
 ];
 

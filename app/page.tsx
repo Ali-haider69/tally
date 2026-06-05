@@ -116,7 +116,7 @@ export default function HomePage() {
       </section>
 
       {/* ---- Tool grid ---- */}
-      <section className="mt-20" id="guides">
+      <section className="mt-20 scroll-mt-20" id="all-tools">
         <div className="flex flex-col gap-2">
           <h2 className="font-display text-3xl font-600">All calculators</h2>
           <p className="max-w-2xl text-ink-soft">
