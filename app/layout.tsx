@@ -34,6 +34,15 @@ export const metadata: Metadata = {
   },
   description: SITE.blurb,
   alternates: { canonical: absoluteUrl("/") },
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
   openGraph: {
     type: "website",
     siteName: SITE.name,
